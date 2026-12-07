@@ -1,4 +1,4 @@
-"""Run the three additional MNIST baselines on the original MLP."""
+"""Compare FedSub-CD, FedMuon, and FedMuon-SVD† on the MNIST MLP."""
 
 import argparse
 import csv

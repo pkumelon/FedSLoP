@@ -1,6 +1,6 @@
 # Benchmark records
 
-[paper_summary.csv](paper_summary.csv) collects the three additional MNIST rows in Table II and the four CIFAR-10 rows in Table VI. Accuracy is recorded as a fraction. The standard deviation is the sample standard deviation over seeds 0, 1, and 2.
+[paper_summary.csv](paper_summary.csv) contains the MNIST results for FedSub-CD, FedMuon, and FedMuon-SVD† in Table II and all four CIFAR-10 results in Table VI. Accuracy is recorded as a fraction. The standard deviation is the sample standard deviation over seeds 0, 1, and 2.
 
 | Directory | Records |
 |---|---|

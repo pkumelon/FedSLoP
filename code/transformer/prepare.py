@@ -22,7 +22,7 @@ def lines(split):
 def prepare():
     target = ASSETS / "words"
     if target.exists():
-        raise SystemExit("assets/words already exists. Use the supplied files or build in a fresh copy.")
+        raise SystemExit(f"Word corpus already exists at {target}. Run fetch_assets.py --task wiki to verify it.")
     temp = Path(tempfile.mkdtemp(prefix="build-words-", dir=ASSETS))
     counts = Counter()
     for line in lines("train"):

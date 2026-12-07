@@ -1,4 +1,4 @@
-# Keep an existing CUDA PyTorch >= 2.4 on the A800 server.
+# GPU training requires a CUDA-enabled build of PyTorch.
 torch>=2.4
 transformers==4.49.0
 safetensors>=0.4.3

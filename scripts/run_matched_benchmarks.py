@@ -1,4 +1,4 @@
-"""Run the final MNIST and CIFAR-10 benchmarks."""
+"""Run the MNIST and CIFAR-10 comparisons in Tables II and VI."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor

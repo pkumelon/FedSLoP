@@ -52,7 +52,7 @@ def restore(path, trainer, device):
 def run(a):
     device=torch.device(a.device)
     if device.type=="cuda" and not torch.cuda.is_bf16_supported():
-        raise RuntimeError("This protocol uses CUDA BF16 on the A800.")
+        raise RuntimeError("GPU training requires a CUDA device with BF16 support.")
     torch.set_num_threads(2)
     if device.type=="cuda": torch.cuda.reset_peak_memory_stats(device)
     w=workload(a,device)

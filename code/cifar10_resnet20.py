@@ -1,4 +1,4 @@
-"""Matched, full-participation CIFAR-10 comparison for the FedSLoP revision."""
+"""Train ResNet-20 on CIFAR-10 with full client participation."""
 
 import argparse
 from copy import deepcopy

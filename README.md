@@ -4,7 +4,7 @@ Paper: [*FedSLoP: Memory-Efficient Federated Learning with Low-Rank Gradient Pro
 
 This repository provides minimal code to reproduce the experiments reported in the paper.
 
-The [matched benchmarks](#matched-benchmarks) cover the additional MNIST baselines, CIFAR-10 with ResNet-20, SST-2 fine-tuning, and WikiText-103 pretraining.
+The [matched benchmarks](#matched-benchmarks) cover MNIST classification with FedSub and FedMuon, CIFAR-10 with ResNet-20, SST-2 fine-tuning, and WikiText-103 pretraining.
 
 ## Introduction
 
@@ -110,7 +110,7 @@ python scripts\run_num_clients_sweep.py `
 
 [Experiment records](data/revision/README.md) provide the configurations and metrics for Tables II, VI, and VII. The MNIST and CIFAR-10 tables report final test accuracy as mean ± sample standard deviation over seeds 0, 1, and 2.
 
-### Additional MNIST baselines
+### FedSub and FedMuon on MNIST
 
 The two-layer MLP uses 50 clients, 10 sampled per round, a label-wise Dirichlet split with α = 0.1, one local epoch, and batch size 32. All three methods run for 100 rounds with the original fixed learning rate (0.01839685275139246).
 
