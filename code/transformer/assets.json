@@ -1,0 +1,74 @@
+{
+  "roberta-large/config.json": {
+    "sha256": "82ba49810e6441735e696033ac2512ee09da555507b2917ac3865b202d592cc3",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/config.json"
+  },
+  "roberta-large/merges.txt": {
+    "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/merges.txt"
+  },
+  "roberta-large/model.safetensors": {
+    "sha256": "047c85f0b96269cd62e6f732644f067004eebd95af5b5d35965ae2528f13bf38",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/model.safetensors"
+  },
+  "roberta-large/tokenizer.json": {
+    "sha256": "847bbeab6174d66a88898f729d52fa8d355fafe1bea101cf960dd404581df70e",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/tokenizer.json"
+  },
+  "roberta-large/tokenizer_config.json": {
+    "sha256": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/tokenizer_config.json"
+  },
+  "roberta-large/vocab.json": {
+    "sha256": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+    "url": "https://huggingface.co/FacebookAI/roberta-large/resolve/722cf37b1afa9454edce342e7895e588b6ff1d59/vocab.json"
+  },
+  "sst2/train-00000-of-00001.parquet": {
+    "sha256": "66a253e67968acfabcbe49dbe9da964b42ac1c851c40ab760e8c8942efdb3229",
+    "url": "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/sst2/train-00000-of-00001.parquet"
+  },
+  "sst2/validation-00000-of-00001.parquet": {
+    "sha256": "a1371f3b3a7b0bcefa8388799a9359dc3ce76c349cc0079507a7991364fd2a9b",
+    "url": "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/sst2/validation-00000-of-00001.parquet"
+  },
+  "wiki/test-00000-of-00001.parquet": {
+    "sha256": "abdfc9f83b1103b502924072460d4c92f277c9b49c313cef3e48cfcf7428e125",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-v1/test-00000-of-00001.parquet"
+  },
+  "wiki/train-00000-of-00002.parquet": {
+    "sha256": "c2ecca8c3250e79518e45d125f3a9a757d8014f6b2d8435c602be87c1f79ec3b",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-v1/train-00000-of-00002.parquet"
+  },
+  "wiki/train-00001-of-00002.parquet": {
+    "sha256": "720f2503551f33c25bb822aad74d699fee4d5331a7373d0c262f1bfb01354fcf",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-v1/train-00001-of-00002.parquet"
+  },
+  "wiki/validation-00000-of-00001.parquet": {
+    "sha256": "a586125adab06f115018c43507ac267ea70850ce6218cbb96e08bb3b4db0899b",
+    "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-v1/validation-00000-of-00001.parquet"
+  },
+  "words/meta.json": {
+    "sha256": "ecce5b1ad7c6d3953bacae1c879a33c70515a7d59f57b168d15dafeed26275c8"
+  },
+  "words/test-offsets.npy": {
+    "sha256": "f7279f79c7ffbf638498b191f8eb1aea6c61d9685a848884aafd8b65a0534a0c"
+  },
+  "words/test.i32": {
+    "sha256": "70a3ca1b0158873b93262ea11b66f19da2aaf4c30fcb74588079e2c8b9b1a8c8"
+  },
+  "words/train-offsets.npy": {
+    "sha256": "097263451a537b28577835b8a648080fb15e6c4639ebae034a3c583a9f830d46"
+  },
+  "words/train.i32": {
+    "sha256": "3ea6f35386df38a003c0a07a7cb96c94bcf24ba11c997ca6aa0b1a5c51450df6"
+  },
+  "words/validation-offsets.npy": {
+    "sha256": "4f564a020675f0428982498f5339a1bedd889b061f0424be4a613011caaa73d8"
+  },
+  "words/validation.i32": {
+    "sha256": "cc7c8a7b3695de8f4640b26a8014d78c78987e34c98a9489a159d8d52a84ea2d"
+  },
+  "words/vocab.json": {
+    "sha256": "33e286a6c715b754680f7becfa84031e3f3cbefcf07b3ab529f4b6467fe2b3f7"
+  }
+}

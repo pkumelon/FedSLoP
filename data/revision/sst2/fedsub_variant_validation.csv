@@ -1,0 +1,4 @@
+seed,pure_cd_lr,hybrid_lr,pure_cd_val,hybrid_val,selected
+13,0.001,0.001,92.28515625,92.87109375,FedSub-CD
+21,0.001,0.001,89.6484375,88.96484375,FedSub-CD
+87,0.001,0.001,89.74609375,90.625,FedSub-CD

@@ -1,0 +1,34 @@
+{
+  "method": "FedLoRA-M",
+  "seed": 21,
+  "lr": 3.0,
+  "rounds": 2048,
+  "validation": {
+    "nll": 5.865847082017037,
+    "score": 352.7808639006126,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "initial_validation": {
+    "nll": 18.188445450175717,
+    "score": 79275956.99669327,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "held_out": {
+    "nll": 5.843033982141502,
+    "score": 344.82394489915447,
+    "metric": "word_ppl",
+    "n": 245569
+  },
+  "examples": 262144,
+  "target_words": 134217728,
+  "elapsed_seconds": 3761.7970045283437,
+  "total_uplink": 9579492540416,
+  "worker_peak_bytes": 9888141312,
+  "full_parameter_bytes": 987732224,
+  "uplink_bytes_per_client_round": 584685824,
+  "uplink_fraction": 0.5919477058591945,
+  "client_first_moment_bytes": 0,
+  "client_dual_bytes": 0
+}

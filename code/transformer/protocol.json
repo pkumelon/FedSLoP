@@ -1,0 +1,44 @@
+{
+  "clients": 8,
+  "local_steps": 2,
+  "client_momentum": 0.8,
+  "server_momentum": 0.8,
+  "rank": 512,
+  "screen_seed": 42,
+  "formal_seeds": [
+    13,
+    21,
+    87
+  ],
+  "sst2": {
+    "batch_size": 4,
+    "eval_batch": 16,
+    "pilot_rounds": 200,
+    "formal_rounds": 1000,
+    "warmup": 0,
+    "eval_every": 100,
+    "clip": 1.0,
+    "grid": [
+      0.0001,
+      0.0003,
+      0.001
+    ]
+  },
+  "wiki": {
+    "batch_size": 8,
+    "eval_batch": 4,
+    "pilot_rounds": 384,
+    "formal_rounds": 2048,
+    "warmup": 115,
+    "eval_every": 128,
+    "clip": 0.1,
+    "grid": [
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      6.0
+    ]
+  }
+}

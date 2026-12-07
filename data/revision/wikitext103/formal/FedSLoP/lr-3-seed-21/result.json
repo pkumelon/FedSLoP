@@ -1,0 +1,34 @@
+{
+  "method": "FedSLoP",
+  "seed": 21,
+  "lr": 3.0,
+  "rounds": 2048,
+  "validation": {
+    "nll": 5.784339138808261,
+    "score": 325.1670787874549,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "initial_validation": {
+    "nll": 18.188445450175717,
+    "score": 79275956.99669327,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "held_out": {
+    "nll": 5.763029339943911,
+    "score": 318.3111424952854,
+    "metric": "word_ppl",
+    "n": 245569
+  },
+  "examples": 262144,
+  "target_words": 134217728,
+  "elapsed_seconds": 4925.107034952845,
+  "total_uplink": 9585934991360,
+  "worker_peak_bytes": 9789676544,
+  "full_parameter_bytes": 987732224,
+  "uplink_bytes_per_client_round": 585079040,
+  "uplink_fraction": 0.5923458056583563,
+  "client_first_moment_bytes": 585079040,
+  "client_dual_bytes": 0
+}

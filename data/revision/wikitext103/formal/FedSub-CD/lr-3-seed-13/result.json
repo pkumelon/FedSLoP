@@ -1,0 +1,34 @@
+{
+  "method": "FedSub-CD",
+  "seed": 13,
+  "lr": 3.0,
+  "rounds": 2048,
+  "validation": {
+    "nll": 6.817469033192135,
+    "score": 913.6696137557515,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "initial_validation": {
+    "nll": 18.246968153695754,
+    "score": 84053844.18835765,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "held_out": {
+    "nll": 6.793263131792196,
+    "score": 891.8189416753838,
+    "metric": "word_ppl",
+    "n": 245569
+  },
+  "examples": 262144,
+  "target_words": 134217728,
+  "elapsed_seconds": 2840.443944921717,
+  "total_uplink": 9585934991360,
+  "worker_peak_bytes": 17250793472,
+  "full_parameter_bytes": 987732224,
+  "uplink_bytes_per_client_round": 585079040,
+  "uplink_fraction": 0.5923458056583563,
+  "client_first_moment_bytes": 0,
+  "client_dual_bytes": 402653184
+}

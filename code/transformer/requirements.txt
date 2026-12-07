@@ -1,0 +1,7 @@
+# Keep an existing CUDA PyTorch >= 2.4 on the A800 server.
+torch>=2.4
+transformers==4.49.0
+safetensors>=0.4.3
+numpy>=1.24
+pyarrow>=14
+filelock>=3.13

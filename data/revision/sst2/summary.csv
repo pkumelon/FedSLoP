@@ -1,0 +1,5 @@
+method,peak_lr,metric,mean,sample_sd,uplink_bytes_per_client_round
+FedAvg-M,0.001,accuracy_pct,94.23,0.48,1421648228
+FedSub-CD,0.001,accuracy_pct,92.89,0.23,817668452
+FedLoRA-M,0.001,accuracy_pct,93.96,0.40,817078628
+FedSLoP,0.001,accuracy_pct,94.19,0.24,817668452

@@ -1,0 +1,34 @@
+{
+  "method": "FedAvg-M",
+  "seed": 21,
+  "lr": 3.0,
+  "rounds": 2048,
+  "validation": {
+    "nll": 5.734465199510718,
+    "score": 309.347487325261,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "initial_validation": {
+    "nll": 18.188445450175717,
+    "score": 79275956.99669327,
+    "metric": "word_ppl",
+    "n": 217646
+  },
+  "held_out": {
+    "nll": 5.71416906044669,
+    "score": 303.1322140834348,
+    "metric": "word_ppl",
+    "n": 245569
+  },
+  "examples": 262144,
+  "target_words": 134217728,
+  "elapsed_seconds": 2471.9249203000218,
+  "total_uplink": 16183004758016,
+  "worker_peak_bytes": 9806012416,
+  "full_parameter_bytes": 987732224,
+  "uplink_bytes_per_client_round": 987732224,
+  "uplink_fraction": 1.0,
+  "client_first_moment_bytes": 0,
+  "client_dual_bytes": 0
+}

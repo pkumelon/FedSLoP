@@ -1,0 +1,5 @@
+method,peak_lr,metric,mean,sample_sd,uplink_bytes_per_client_round
+FedAvg-M,3.0,word_ppl,306.54,5.37,987732224
+FedSub-CD,3.0,word_ppl,889.76,3.68,585079040
+FedLoRA-M,3.0,word_ppl,346.32,1.42,584685824
+FedSLoP,3.0,word_ppl,323.12,5.88,585079040

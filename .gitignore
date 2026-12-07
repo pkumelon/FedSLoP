@@ -23,3 +23,6 @@ data/reproduced/
 # OS
 .DS_Store
 Thumbs.db
+
+# Downloaded Transformer weights and corpora
+data/transformer_assets/

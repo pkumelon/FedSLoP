@@ -4,7 +4,7 @@ Paper: [*FedSLoP: Memory-Efficient Federated Learning with Low-Rank Gradient Pro
 
 This repository provides minimal code to reproduce the experiments reported in the paper.
 
-The [matched benchmarks](#matched-benchmarks) add the additional MNIST baselines and the CIFAR-10/ResNet-20 comparison.
+The [matched benchmarks](#matched-benchmarks) cover the additional MNIST baselines, CIFAR-10 with ResNet-20, SST-2 fine-tuning, and WikiText-103 pretraining.
 
 ## Introduction
 
@@ -108,7 +108,7 @@ python scripts\run_num_clients_sweep.py `
 
 ## Matched benchmarks
 
-[Experiment records](data/revision/README.md) include the configurations and metrics for the additional MNIST baselines and the CIFAR-10 comparison. The tables below report final test accuracy as mean ± sample standard deviation over seeds 0, 1, and 2.
+[Experiment records](data/revision/README.md) provide the configurations and metrics for Tables II, VI, and VII. The MNIST and CIFAR-10 tables report final test accuracy as mean ± sample standard deviation over seeds 0, 1, and 2.
 
 ### Additional MNIST baselines
 
@@ -147,3 +147,33 @@ python scripts/run_matched_benchmarks.py --dataset cifar --data-root data/torch_
 ```
 
 Use `--method` to run one method, or `--tune-only` to run CIFAR-10 validation only. A completed seed contains `config.json`, `metrics.csv`, and `done`. Repeating a command resumes completed cases.
+
+### SST-2 fine-tuning and WikiText-103 pretraining
+
+Table VII reports held-out SST-2 accuracy for prompt-based RoBERTa-large fine-tuning and test word-level perplexity (PPL) for a 16-layer Transformer trained from scratch on WikiText-103. Each entry is the mean ± sample standard deviation over seeds 13, 21, and 87. Uplink is per client per round in decimal MB.
+
+| Method | SST-2 accuracy (%) | Uplink (MB) | WikiText-103 PPL | Uplink (MB) |
+|---|---:|---:|---:|---:|
+| FedAvg-M | 94.23 ± 0.48 | 1,421.65 | 306.54 ± 5.37 | 987.73 |
+| FedSub-CD | 92.89 ± 0.23 | 817.67 | 889.76 ± 3.68 | 585.08 |
+| FedLoRA-M | 93.96 ± 0.40 | 817.08 | 346.32 ± 1.42 | 584.69 |
+| FedSLoP | 94.19 ± 0.24 | 817.67 | 323.12 ± 5.88 | 585.08 |
+
+Recompute the table from the archived validation curves and held-out results using Python 3.10+:
+
+```bash
+python scripts/run_transformer_benchmarks.py --task sst2 --stage report
+python scripts/run_transformer_benchmarks.py --task wiki --stage report
+```
+
+To train either benchmark, install the [Transformer requirements](code/transformer/requirements.txt) in an environment with CUDA-enabled PyTorch. The published runs used PyTorch 2.7.0 with CUDA 12.6, BF16 computation, and one A800 (80 GB) per run. From the repository root:
+
+```bash
+python -m pip install -r code/transformer/requirements.txt
+python code/transformer/fetch_assets.py --task sst2
+python scripts/run_transformer_benchmarks.py --task sst2
+python code/transformer/fetch_assets.py --task wiki
+python scripts/run_transformer_benchmarks.py --task wiki
+```
+
+The launcher selects the peak learning rate separately for each method and then runs the three formal seeds. Use `--method FedSLoP` to reproduce one row. Training outputs go to `data/reproduced/`. Downloads go to `data/transformer_assets/` (override with `FEDSLOP_TRANSFORMER_ASSETS`). The asset script verifies the pretrained weights, datasets, and prepared word corpus against their archived SHA-256 checksums. See the [selection rules and run records](data/revision/README.md#transformer-benchmarks).
