@@ -176,4 +176,4 @@ python code/transformer/fetch_assets.py --task wiki
 python scripts/run_transformer_benchmarks.py --task wiki
 ```
 
-The launcher selects the peak learning rate separately for each method and then runs the three formal seeds. Use `--method FedSLoP` to reproduce one row. Training outputs go to `data/reproduced/`. Downloads go to `data/transformer_assets/` (override with `FEDSLOP_TRANSFORMER_ASSETS`). The asset script verifies the pretrained weights, datasets, and prepared word corpus against their archived SHA-256 checksums. See the [selection rules and run records](data/revision/README.md#transformer-benchmarks).
+With the default settings, the launcher selects all four peak learning rates from validation before starting any of the three-seed formal runs. Use `--method FedSLoP` to reproduce one row. Training outputs go to `data/reproduced/`. Downloads go to `data/transformer_assets/` (override with `FEDSLOP_TRANSFORMER_ASSETS`). The asset script verifies the pretrained weights, datasets, and prepared word corpus against their archived SHA-256 checksums. See the [selection rules and run records](data/revision/README.md#transformer-benchmarks).

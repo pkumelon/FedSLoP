@@ -23,7 +23,7 @@ def run_dir(root, stage, method, lr, seed):
     return root / stage / method / f"lr-{lr:g}-seed-{seed}"
 
 
-def endpoint(path, task, stage, method, lr, seed):
+def endpoint(path, task, stage, method, lr, seed, device=None):
     config = read(path / "config.json")
     spec = SPEC[task]
     rounds = spec["pilot_rounds" if stage == "tune" else "formal_rounds"]
@@ -31,6 +31,8 @@ def endpoint(path, task, stage, method, lr, seed):
     expected.update({k: SPEC[k] for k in ("clients", "local_steps", "client_momentum", "server_momentum")})
     expected.update(task=task, method=method, lr=lr, seed=seed, rounds=rounds, stage=stage,
                     rank=0 if method == "FedAvg-M" else SPEC["rank"])
+    if device is not None:
+        expected.update(device=device, precision="bf16" if device == "cuda" else "fp32")
     for key, value in expected.items():
         if config[key] != value:
             raise ValueError(f"{path}: expected {key}={value}, found {config[key]}")
@@ -56,21 +58,21 @@ def validation_key(task, val, lr):
     return val["score"], lr
 
 
-def select(root, task, method):
+def select(root, task, method, device=None):
     seed = SPEC["screen_seed"]
     candidates = []
     for lr in SPEC[task]["grid"]:
         path = run_dir(root, "tune", method, lr, seed)
-        _, final = endpoint(path, task, "tune", method, lr, seed)
+        _, final = endpoint(path, task, "tune", method, lr, seed, device)
         candidates.append((validation_key(task, final["validation"], lr), lr))
     return min(candidates)[1]
 
 
-def summarize(root, task, method, lr):
+def summarize(root, task, method, lr, device=None):
     scores, payloads = [], set()
     for seed in SPEC["formal_seeds"]:
         path = run_dir(root, "formal", method, lr, seed)
-        cfg, final = endpoint(path, task, "formal", method, lr, seed)
+        cfg, final = endpoint(path, task, "formal", method, lr, seed, device)
         result = read(path / "result.json")
         if (result["method"], result["lr"], result["seed"], result["rounds"]) != (method, lr, seed, final["round"]):
             raise ValueError(f"{path}: formal result/config mismatch")
@@ -97,7 +99,7 @@ def train(root, task, stage, method, lr, seed, device):
     path.mkdir(parents=True, exist_ok=True)
     with FileLock(str(path / ".run.lock")):
         if (path / "result.json").exists():
-            endpoint(path, task, stage, method, lr, seed)
+            endpoint(path, task, stage, method, lr, seed, device)
             return
         subprocess.run([sys.executable, str(CODE / "train.py"), "--task", task, "--method", method,
                         "--stage", stage, "--lr", str(lr), "--seed", str(seed), "--device", device,
@@ -110,7 +112,8 @@ def main():
     parser.add_argument("--stage", choices=["all", "tune", "formal", "report"], default="all")
     parser.add_argument("--method", choices=METHODS)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--device", choices=["cpu", "cuda"], default="cuda")
+    parser.add_argument("--device", choices=["cpu", "cuda"],
+                        help="Training device (default: cuda). Reports use the device in the run records by default.")
     a = parser.parse_args()
     folder = DIRECTORY[a.task]
     default_root = ROOT / "data" / ("revision" if a.stage == "report" else "reproduced")
@@ -119,18 +122,24 @@ def main():
     if a.stage != "report" and (root == archive or archive in root.parents):
         parser.error("Use data/reproduced or --output for training.")
     methods = [a.method] if a.method else METHODS
-    for method in methods:
-        if a.stage in ("tune", "all"):
+    device = a.device
+    if device is None and a.stage == "report":
+        first = run_dir(root, "tune", methods[0], SPEC[a.task]["grid"][0], SPEC["screen_seed"])
+        device = read(first / "config.json")["device"]
+    device = device or "cuda"
+    if a.stage in ("tune", "all"):
+        for method in methods:
             for lr in SPEC[a.task]["grid"]:
-                train(root, a.task, "tune", method, lr, SPEC["screen_seed"], a.device)
-        lr = select(root, a.task, method)
+                train(root, a.task, "tune", method, lr, SPEC["screen_seed"], device)
+    rates = {method: select(root, a.task, method, device) for method in methods}
+    for method, lr in rates.items():
         if a.stage == "tune":
             print(f"{method}: selected peak learning rate {lr:g}")
             continue
         if a.stage in ("all", "formal"):
             for seed in SPEC["formal_seeds"]:
-                train(root, a.task, "formal", method, lr, seed, a.device)
-        row = summarize(root, a.task, method, lr)
+                train(root, a.task, "formal", method, lr, seed, device)
+        row = summarize(root, a.task, method, lr, device)
         writer = csv.DictWriter(sys.stdout, fieldnames=row, lineterminator="\n")
         if method == methods[0]:
             writer.writeheader()
